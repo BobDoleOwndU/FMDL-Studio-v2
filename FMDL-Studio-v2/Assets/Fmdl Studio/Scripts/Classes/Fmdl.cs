@@ -2171,18 +2171,30 @@ namespace FmdlStudio.Scripts.Classes
                 fmdlMesh.triangles = new ushort[1][];
                 fmdlMesh.triangles[0] = new ushort[triangleCount];
 
+                //Caching so this part isn't extremely slow
+                Vector3[] vertices = mesh.vertices;
+                Vector3[] normals = mesh.normals;
+                Vector4[] tangents = mesh.tangents;
+                Color[] colors = mesh.colors;
+                BoneWeight[] boneWeights = mesh.boneWeights;
+                Vector2[] uv = mesh.uv;
+                Vector2[] uv2 = mesh.uv2;
+                Vector2[] uv3 = mesh.uv3;
+                Vector2[] uv4 = mesh.uv4;
+                int[] triangles = mesh.triangles;
+
                 for (int j = 0; j < vertexCount; j++)
                 {
-                    fmdlMesh.vertices[j] = new Vector3(-mesh.vertices[j].x, mesh.vertices[j].y, mesh.vertices[j].z);
-                    fmdlMesh.normals[j] = new Vector4Half(new Half(-mesh.normals[j].x), new Half(mesh.normals[j].y), new Half(mesh.normals[j].z), new Half(1.0f));
-                    if (mesh.tangents.Length > 0)
-                        fmdlMesh.tangents[j] = new Vector4Half(new Half(-mesh.tangents[j].x), new Half(mesh.tangents[j].y), new Half(mesh.tangents[j].z), new Half(mesh.tangents[j].w));
-                    if (mesh.colors.Length > 0)
-                        fmdlMesh.colors[j] = new Vector4((byte)Math.Round(mesh.colors[j].r * 255), (byte)Math.Round(mesh.colors[j].g * 255), (byte)Math.Round(mesh.colors[j].b * 255), (byte)Math.Round(mesh.colors[j].a * 255));
-                    if (mesh.boneWeights.Length > 0)
+                    fmdlMesh.vertices[j] = new Vector3(-vertices[j].x, vertices[j].y, vertices[j].z);
+                    fmdlMesh.normals[j] = new Vector4Half(new Half(-normals[j].x), new Half(normals[j].y), new Half(normals[j].z), new Half(1.0f));
+                    if (tangents.Length > 0)
+                        fmdlMesh.tangents[j] = new Vector4Half(new Half(-tangents[j].x), new Half(tangents[j].y), new Half(tangents[j].z), new Half(tangents[j].w));
+                    if (colors.Length > 0)
+                        fmdlMesh.colors[j] = new Vector4((byte)Math.Round(colors[j].r * 255), (byte)Math.Round(colors[j].g * 255), (byte)Math.Round(colors[j].b * 255), (byte)Math.Round(colors[j].a * 255));
+                    if (boneWeights.Length > 0)
                     {
-                        fmdlMesh.boneWeights[j] = new Vector4((byte)Math.Round(mesh.boneWeights[j].weight0 * 255), (byte)Math.Round(mesh.boneWeights[j].weight1 * 255), (byte)Math.Round(mesh.boneWeights[j].weight2 * 255), (byte)Math.Round(mesh.boneWeights[j].weight3 * 255));
-                        fmdlMesh.boneIndices[j] = new Vector4(mesh.boneWeights[j].boneIndex0, mesh.boneWeights[j].boneIndex1, mesh.boneWeights[j].boneIndex2, mesh.boneWeights[j].boneIndex3);
+                        fmdlMesh.boneWeights[j] = new Vector4((byte)Math.Round(boneWeights[j].weight0 * 255), (byte)Math.Round(boneWeights[j].weight1 * 255), (byte)Math.Round(boneWeights[j].weight2 * 255), (byte)Math.Round(boneWeights[j].weight3 * 255));
+                        fmdlMesh.boneIndices[j] = new Vector4(boneWeights[j].boneIndex0, boneWeights[j].boneIndex1, boneWeights[j].boneIndex2, boneWeights[j].boneIndex3);
 
                         //Verify that the weights equal 255.
                         short weightTotal = 0;
@@ -2214,21 +2226,21 @@ namespace FmdlStudio.Scripts.Classes
                             } //else
                         } //if
                     } //if
-                    if (mesh.uv.Length > 0)
+                    if (uv.Length > 0)
                     {
-                        fmdlMesh.uv[j] = new Vector2Half(new Half(mesh.uv[j].x), new Half(1 - mesh.uv[j].y));
+                        fmdlMesh.uv[j] = new Vector2Half(new Half(uv[j].x), new Half(1 - uv[j].y));
 
-                        if (mesh.uv2.Length > 0)
+                        if (uv2.Length > 0)
                         {
-                            fmdlMesh.uv2[j] = new Vector2Half(new Half(mesh.uv2[j].x), new Half(1 - mesh.uv2[j].y));
+                            fmdlMesh.uv2[j] = new Vector2Half(new Half(uv2[j].x), new Half(1 - uv2[j].y));
 
-                            if (mesh.uv3.Length > 0)
+                            if (uv3.Length > 0)
                             {
-                                fmdlMesh.uv3[j] = new Vector2Half(new Half(mesh.uv3[j].x), new Half(1 - mesh.uv3[j].y));
+                                fmdlMesh.uv3[j] = new Vector2Half(new Half(uv3[j].x), new Half(1 - uv3[j].y));
 
-                                if (mesh.uv4.Length > 0)
+                                if (uv4.Length > 0)
                                 {
-                                    fmdlMesh.uv4[j] = new Vector2Half(new Half(mesh.uv4[j].x), new Half(1 - mesh.uv4[j].y));
+                                    fmdlMesh.uv4[j] = new Vector2Half(new Half(uv4[j].x), new Half(1 - uv4[j].y));
                                 } //if
                             } //if
                         } //if
@@ -2236,7 +2248,7 @@ namespace FmdlStudio.Scripts.Classes
                 } //for
 
                 for (int j = 0; j < triangleCount; j++)
-                    fmdlMesh.triangles[0][j] = (ushort)mesh.triangles[j];
+                    fmdlMesh.triangles[0][j] = (ushort)triangles[j];
 
                 fmdlMeshes[i] = fmdlMesh;
             } //for

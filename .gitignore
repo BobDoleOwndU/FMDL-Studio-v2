@@ -47,38 +47,9 @@ ehthumbs.db
 Thumbs.db
 /.vs
 /UnityPackageManager
-/FMDL-Studio-v2/qui0_main0_def
-/FMDL-Studio-v2/sna2_main0_def (tpp)
-/FMDL-Studio-v2/sna2_main0_def (gz)
-/FMDL-Studio-v2/sna2_main0_def (gz)
-/new entries.txt
-/FMDL-Studio-v2/cdt0_main0_sta
-/FMDL-Studio-v2/ddg0_main0_def
-/FMDL-Studio-v2/ddg0_main0_def
-/FMDL-Studio-v2/qui4_main0_def
-/FMDL-Studio-v2/debug.fbx
-/FMDL-Studio-v2/hrs3_main0_def
-/FMDL-Studio-v2/pgn0_main0_def
-/FMDL-Studio-v2/wsp0_main0_def/Assets/tpp
-/FMDL-Studio-v2/sna6_main0_def/Assets/tpp/chara/sna/Pictures
-/FMDL-Studio-v2/pgn0_main0_def2.fbx
-/FMDL-Studio-v2/pgn0_main0_def.fmdl
-/FMDL-Studio-v2/pgn0_main0_def.fbx
-/FMDL-Studio-v2/qui0_main0_def.fmdl
-/FMDL-Studio-v2/qui0_main0_def.fbx
-/FMDL-Studio-v2/qui0_main0_def2.fbx
-FMDL-Studio-v2/.vs/FMDL-Studio-v2/v15/sqlite3/storage.ide
-FMDL-Studio-v2/.vs/FMDL-Studio-v2/v15/sqlite3/storage.ide
-/FMDL-Studio-v2/mgs0_main0_def
-/FMDL-Studio-v2/mgs0_main0_def.fmdl
-/FMDL-Studio-v2/settings.cfg
-/FMDL-Studio-v2/Assets/Scripts/Data/sna0_main0_def.fbx.meta
-/FMDL-Studio-v2/Assets/Scripts/Data/sna0_main0_def.fbx
-/FMDL-Studio-v2/Debug - Shortcut.lnk
 /FMDL-Studio-v2/Assets/tpp
 /FMDL-Studio-v2/Assets/tpp.meta
 /FMDL-Studio-v2/settings.xml
-/FMDL-Studio-v2/bones.txt
 /FMDL-Studio-v2/Logs
 /FMDL-Studio-v2/Assets/Fmdl Studio/Shaders/FoxShadersCustom
 /FMDL-Studio-v2/Assets/Fmdl Studio/Shaders/FoxShadersCustom.meta
@@ -88,3 +59,5 @@ FMDL-Studio-v2/.vs/FMDL-Studio-v2/v15/sqlite3/storage.ide
 /FMDL-Studio-v2/Assets/Fmdl Studio/cust_qar_dictionary.txt.meta
 /FMDL-Studio-v2/Assets/Fmdl Studio/presets.xml
 /FMDL-Studio-v2/.vs/FMDL-Studio-v2
+/FMDL-Studio-v2/Assets/Exclude
+/FMDL-Studio-v2/Assets/Exclude.meta
